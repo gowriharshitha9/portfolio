@@ -1,3 +1,4 @@
+import ProjectsCarousel from "./components/ProjectsCarousel";
 import TechStackSection from './components/TechStackSection';
 import ResearchSection from './components/ResearchSection';
 import EducationSection from './components/EducationSection';
@@ -11,39 +12,19 @@ import {
   Check,
   Sun,
   Moon,
-  ArrowUpRight,
   Mail,
   Download,
-  Monitor,
-  FileCode2,
-  GraduationCap,
+  X,
 } from 'lucide-react';
-import {
-  PROFILE,
-  PROJECTS,
-  STACK_GROUPS,
-  RESEARCH_HIGHLIGHTS,
-  EDUCATION,
-} from './data/portfolioData';
+import { PROFILE } from './data/portfolioData';
 import PixieGirl from './components/PixieGirl';
 import CodePet from './components/CodePet';
-import {
-  PixelHeadphones,
-  PixelInvader,
-  PixelClipboard,
-  PixelSearchDoc,
-  PixelMusicPlayer,
-  PixelStar,
-  PixelDisc,
-} from './components/PixieIcons';
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(
     () => localStorage.getItem('pixie-portfolio-theme') === 'dark'
   );
-  const [activeFilter, setActiveFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
-  const [stackFilter, setStackFilter] = useState('ALL');
   const [startMenuOpen, setStartMenuOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -69,11 +50,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const filteredProjects =
-    activeFilter === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeFilter);
-
   const handleCopyEmail = async () => {
     await navigator.clipboard.writeText(PROFILE.email);
     setCopiedEmail(true);
@@ -98,13 +74,6 @@ export default function App() {
               <span>START</span>
             </button>
 
-            <a
-              href="#"
-              className="font-pixel text-xs sm:text-sm tracking-tight text-[#09090B] dark:text-white"
-            >
-              
-            </a>
-
             {/* Start Menu Dropdown */}
             {startMenuOpen && (
               <>
@@ -125,7 +94,6 @@ export default function App() {
                       <span>01. Projects</span>
                       <span>→</span>
                     </a>
-                    
                     <a
                       href="#stack"
                       onClick={() => setStartMenuOpen(false)}
@@ -173,14 +141,16 @@ export default function App() {
               >
                 PROJECTS
               </a>
-             
               <a
                 href="#stack"
                 className="hover:text-[#4C3D75] dark:hover:text-[#9B8EC4] transition"
               >
                 STACK
               </a>
-              <a href="#education" className="hover:text-[#4C3D75] dark:hover:text-[#9B8EC4] transition">
+              <a
+                href="#education"
+                className="hover:text-[#4C3D75] dark:hover:text-[#9B8EC4] transition"
+              >
                 EDUCATION
               </a>
               <a
@@ -213,11 +183,9 @@ export default function App() {
       </header>
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-16">
-          {/* HERO SECTION: Staggered Editorial Reveal (Name + Web Developer + Quote) + Floating Pixie Girl */}
+        {/* HERO SECTION */}
         <section className="min-h-[82vh] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left Side: Clean Staggered Typography */}
           <div className="lg:col-span-6 space-y-6">
-            {/* Role Tag */}
             <div
               style={{ animationDelay: '100ms' }}
               className="animate-cafe-reveal inline-flex items-center gap-2.5 px-3 py-1 bg-[#DCD6F0] text-[#09090B] border-2 border-[#09090B] shadow-pixel-sm font-pixel text-[10px] tracking-wider"
@@ -226,7 +194,6 @@ export default function App() {
               <span>WEB DEVELOPER</span>
             </div>
 
-            {/* Staggered Name Reveal */}
             <div className="space-y-3">
               <h1
                 aria-label={PROFILE.name}
@@ -245,7 +212,6 @@ export default function App() {
               </p>
             </div>
 
-            {/* Minimal Editorial Quote */}
             <blockquote
               style={{ animationDelay: '560ms' }}
               className="animate-cafe-reveal max-w-md border-l-4 border-[#9B8EC4] pl-4 py-1 text-xs sm:text-sm italic leading-relaxed text-zinc-700 dark:text-zinc-300"
@@ -254,138 +220,24 @@ export default function App() {
             </blockquote>
           </div>
 
-          {/* Right Side: Boxless Floating Blinking Pixie Girl */}
           <div className="lg:col-span-6 flex justify-center">
             <PixieGirl />
           </div>
-          <HeroSky/>
-        </section>  
-
-        {/* SELECTED WORK SECTION */}
-        <section id="projects" className="scroll-mt-20 space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#09090B] pb-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-white dark:bg-[#181622] border-2 border-[#09090B] shadow-pixel-sm">
-                <PixelInvader className="w-7 h-7" />
-              </div>
-              <div>
-                <h2 className="font-pixel text-lg sm:text-xl">DEPLOYED_APPLICATIONS</h2>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
-                  5 production React + Tailwind builds live on Vercel
-                </p>
-              </div>
-            </div>
-
-            {/* Category Filter Tabs */}
-            <div className="flex items-center gap-1.5">
-              {['All', 'Frontend Systems', 'Live APIs'].map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setActiveFilter(tab)}
-                  className={`px-3 py-1.5 font-pixel text-[10px] border-2 border-[#09090B] transition ${
-                    activeFilter === tab
-                      ? 'bg-[#4C3D75] text-white shadow-pixel-sm'
-                      : 'bg-white dark:bg-[#181622] hover:bg-[#DCD6F0] hover:text-[#09090B]'
-                  }`}
-                >
-                  {tab.toUpperCase()}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Project Windows Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filteredProjects.map((project) => (
-              <article
-                key={project.id}
-                className="border-2 border-[#09090B] bg-white dark:bg-[#181622] shadow-pixel flex flex-col justify-between hover:-translate-y-1 transition-transform"
-              >
-                <div>
-                  {/* Retro Window Titlebar */}
-                  <div className="bg-[#D4D4DC] dark:bg-[#252236] px-3.5 py-2 border-b-2 border-[#09090B] flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="px-1.5 py-0.5 bg-[#4C3D75] text-white font-pixel text-[10px] border border-[#09090B]">
-                        #{project.number}
-                      </span>
-                      <h3 className="font-pixel text-sm text-[#09090B] dark:text-white">
-                        {project.title}
-                      </h3>
-                    </div>
-                    <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-300">
-                      {project.category}
-                    </span>
-                  </div>
-
-                  {/* Body */}
-                  <div className="p-5 space-y-4">
-                    <div>
-                      <p className="text-xs font-bold text-[#4C3D75] dark:text-[#9B8EC4]">
-                        {project.subtitle}
-                      </p>
-                      <p className="mt-2 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
-                        {project.summary}
-                      </p>
-                    </div>
-
-                    {/* Stack Chips */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-0.5 text-[10px] font-semibold bg-[#F4F4F6] dark:bg-[#221F30] border border-[#09090B]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Window Footer Actions */}
-                <div className="px-5 py-3 bg-[#F4F4F6] dark:bg-[#12101C] border-t-2 border-[#09090B] flex flex-wrap items-center justify-between gap-2">
-                  <button
-                    onClick={() => setSelectedProject(project)}
-                    className="px-2.5 py-1 bg-white dark:bg-[#181622] hover:bg-[#DCD6F0] hover:text-[#09090B] border border-[#09090B] text-[11px] font-bold transition"
-                  >
-                    Inspect Specs
-                  </button>
-
-                  <div className="flex items-center gap-2">
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#D4D4DC] hover:bg-white text-[#09090B] border border-[#09090B] text-[11px] font-bold transition"
-                    >
-                      <GitBranch className="w-3 h-3" />
-                      <span>Code</span>
-                    </a>
-
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 px-3 py-1 bg-[#9B8EC4] hover:bg-[#DCD6F0] text-[#09090B] border border-[#09090B] text-[11px] font-bold transition"
-                    >
-                      <span>Live Demo</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <HeroSky />
         </section>
 
-           {/* DEDICATED FULL-SCREEN TECH STACK SECTION */}
-          <TechStackSection />
-          <EducationSection />
+        {/* INFINITE CAROUSEL PROJECTS SECTION */}
+        <ProjectsCarousel onSelectProject={setSelectedProject} />
 
-       {/* INTERACTIVE RESEARCH & AI LABS SECTION */}
-         <ResearchSection />
+        {/* DEDICATED FULL-SCREEN TECH STACK SECTION */}
+        <TechStackSection />
+        <EducationSection />
+
+        {/* INTERACTIVE RESEARCH & AI LABS SECTION */}
+        <ResearchSection />
+
         {/* CONTACT TERMINAL FOOTER */}
-<footer
+        <footer
           id="contact"
           className="scroll-mt-20 border-2 border-[#09090B] bg-white dark:bg-[#181622] shadow-pixel"
         >
@@ -469,7 +321,6 @@ export default function App() {
                 <span>GitHub</span>
               </a>
             </div>
-            
           </div>
         </footer>
       </main>
@@ -482,15 +333,15 @@ export default function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg border-2 border-[#09090B] bg-white dark:bg-[#181622] shadow-pixel"
+            className="w-full max-w-lg max-h-[85vh] overflow-y-auto border-2 border-[#09090B] bg-white dark:bg-[#181622] shadow-pixel"
           >
             <div className="bg-[#4C3D75] text-white px-4 py-2 border-b-2 border-[#09090B] flex items-center justify-between">
-              <span className="font-pixel text-xs">
+              <span className="font-pixel text-xs truncate">
                 SPEC_INSPECTOR // {selectedProject.title.toUpperCase()}
               </span>
               <button
                 onClick={() => setSelectedProject(null)}
-                className="w-5 h-5 bg-[#D4D4DC] text-[#09090B] border border-[#09090B] flex items-center justify-center"
+                className="w-5 h-5 bg-[#D4D4DC] text-[#09090B] border border-[#09090B] flex items-center justify-center shrink-0"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -498,14 +349,19 @@ export default function App() {
 
             <div className="p-6 space-y-4">
               <div>
+                {selectedProject.badge && (
+                  <p className="font-pixel text-[10px] text-[#4C3D75] dark:text-[#9B8EC4] mb-1">
+                    {selectedProject.badge}
+                  </p>
+                )}
                 <h3 className="font-pixel text-base">{selectedProject.title}</h3>
                 <p className="text-xs font-bold text-[#4C3D75] dark:text-[#9B8EC4] mt-0.5">
-                  {selectedProject.subtitle}
+                  {selectedProject.subtitle || selectedProject.tagline}
                 </p>
               </div>
 
               <p className="text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
-                {selectedProject.summary}
+                {selectedProject.summary || selectedProject.description}
               </p>
 
               <div className="p-3.5 bg-[#F4F4F6] dark:bg-[#221F30] border border-[#09090B] space-y-2">
@@ -513,34 +369,52 @@ export default function App() {
                   ENGINEERING HIGHLIGHTS
                 </h4>
                 <ul className="space-y-1.5 text-xs">
-                  {selectedProject.highlights.map((pt) => (
-                    <li key={pt} className="flex items-start gap-2">
-                      <span className="text-[#4C3D75] dark:text-[#9B8EC4] font-bold">▪</span>
-                      <span>{pt}</span>
-                    </li>
-                  ))}
+                  {selectedProject.highlights?.map((pt) => {
+                    const [lead, ...rest] = pt.split(': ');
+                    return (
+                      <li key={pt} className="flex items-start gap-2">
+                        <span className="text-[#4C3D75] dark:text-[#9B8EC4] font-bold">▪</span>
+                        <span>
+                          {rest.length > 0 ? (
+                            <>
+                              <strong className="text-[#4C3D75] dark:text-[#DCD6F0]">{lead}:</strong>{' '}
+                              {rest.join(': ')}
+                            </>
+                          ) : (
+                            pt
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
 
               <div className="pt-2 flex items-center justify-end gap-2.5">
-                <a
-                  href={selectedProject.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#D4D4DC] text-[#09090B] font-pixel text-[11px] border-2 border-[#09090B] shadow-pixel-sm"
-                >
-                  <GitBranch className="w-3.5 h-3.5" />
-                  <span>Source Code</span>
-                </a>
-                <a
-                  href={selectedProject.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#9B8EC4] text-[#09090B] font-pixel text-[11px] border-2 border-[#09090B] shadow-pixel-sm"
-                >
-                  <span>Open Live App</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                {(selectedProject.repoUrl || selectedProject.github) &&
+                  !(selectedProject.repoUrl || selectedProject.github).startsWith('[PASTE_') && (
+                    <a
+                      href={selectedProject.repoUrl || selectedProject.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#D4D4DC] text-[#09090B] font-pixel text-[11px] border-2 border-[#09090B] shadow-pixel-sm"
+                    >
+                      <GitBranch className="w-3.5 h-3.5" />
+                      <span>Source Code</span>
+                    </a>
+                  )}
+                {(selectedProject.liveUrl || selectedProject.live) &&
+                  !(selectedProject.liveUrl || selectedProject.live).startsWith('[PASTE_') && (
+                    <a
+                      href={selectedProject.liveUrl || selectedProject.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#9B8EC4] text-[#09090B] font-pixel text-[11px] border-2 border-[#09090B] shadow-pixel-sm"
+                    >
+                      <span>Open Live App</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
               </div>
             </div>
           </div>
